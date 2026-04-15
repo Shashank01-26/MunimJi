@@ -1,0 +1,132 @@
+import { Transaction, Goal, Insight, DashboardData } from '@/types';
+
+export const SAMPLE_TRANSACTIONS: Transaction[] = [
+  { id: '1', userId: 'demo', amount: 85000, type: 'INCOME', category: 'SALARY', description: 'Monthly Salary', merchant: 'Infosys Ltd', date: '2025-03-31', isImpulse: false },
+  { id: '2', userId: 'demo', amount: 18000, type: 'EXPENSE', category: 'RENT', description: 'Apartment Rent', merchant: 'NoBroker', date: '2025-03-01', isImpulse: false },
+  { id: '3', userId: 'demo', amount: 4200, type: 'EXPENSE', category: 'FOOD', description: 'Swiggy orders (12x)', merchant: 'Swiggy', date: '2025-03-28', isImpulse: true, tags: ['impulse', 'food-delivery'] },
+  { id: '4', userId: 'demo', amount: 3500, type: 'EXPENSE', category: 'FOOD', description: 'Zomato orders (8x)', merchant: 'Zomato', date: '2025-03-25', isImpulse: true, tags: ['impulse'] },
+  { id: '5', userId: 'demo', amount: 2800, type: 'EXPENSE', category: 'TRANSPORT', description: 'Uber rides', merchant: 'Uber', date: '2025-03-27', isImpulse: false },
+  { id: '6', userId: 'demo', amount: 12999, type: 'EXPENSE', category: 'SHOPPING', description: 'Nike Air Max sneakers', merchant: 'Nike', date: '2025-03-22', isImpulse: true, tags: ['impulse', 'shoes'] },
+  { id: '7', userId: 'demo', amount: 1499, type: 'EXPENSE', category: 'SUBSCRIPTION', description: 'Netflix Premium', merchant: 'Netflix', date: '2025-03-05', isImpulse: false },
+  { id: '8', userId: 'demo', amount: 199, type: 'EXPENSE', category: 'SUBSCRIPTION', description: 'Spotify', merchant: 'Spotify', date: '2025-03-05', isImpulse: false },
+  { id: '9', userId: 'demo', amount: 649, type: 'EXPENSE', category: 'SUBSCRIPTION', description: 'Amazon Prime', merchant: 'Amazon', date: '2025-03-01', isImpulse: false },
+  { id: '10', userId: 'demo', amount: 5000, type: 'EXPENSE', category: 'INVESTMENT', description: 'SIP - Axis Bluechip', merchant: 'Zerodha', date: '2025-03-10', isImpulse: false },
+  { id: '11', userId: 'demo', amount: 3000, type: 'EXPENSE', category: 'INVESTMENT', description: 'SIP - Nifty 50 Index', merchant: 'Zerodha', date: '2025-03-10', isImpulse: false },
+  { id: '12', userId: 'demo', amount: 2200, type: 'EXPENSE', category: 'UTILITIES', description: 'Electricity + Internet', merchant: 'BESCOM', date: '2025-03-15', isImpulse: false },
+  { id: '13', userId: 'demo', amount: 6800, type: 'EXPENSE', category: 'ENTERTAINMENT', description: 'Concerts + movies', merchant: 'BookMyShow', date: '2025-03-18', isImpulse: true, tags: ['weekend', 'impulse'] },
+  { id: '14', userId: 'demo', amount: 4500, type: 'EXPENSE', category: 'HEALTHCARE', description: 'Gym + doctor visit', merchant: 'Cult.fit', date: '2025-03-12', isImpulse: false },
+  { id: '15', userId: 'demo', amount: 7800, type: 'EXPENSE', category: 'SHOPPING', description: 'Weekend mall spree', merchant: 'Myntra', date: '2025-03-16', isImpulse: true, tags: ['weekend', 'impulse', 'shopping'] },
+];
+
+export const SAMPLE_GOALS: Goal[] = [
+  { id: '1', userId: 'demo', title: 'Trip to Goa', description: 'Beach vacation with friends', targetAmount: 35000, currentAmount: 12500, deadline: '2025-06-15', status: 'ACTIVE', emoji: '🏖️', createdAt: '2025-01-01' },
+  { id: '2', userId: 'demo', title: 'iPhone 16 Pro', description: 'Upgrade from iPhone 13', targetAmount: 119900, currentAmount: 45000, deadline: '2025-08-01', status: 'ACTIVE', emoji: '📱', createdAt: '2025-02-01' },
+  { id: '3', userId: 'demo', title: 'Emergency Fund', description: '6 months expenses', targetAmount: 300000, currentAmount: 180000, deadline: undefined, status: 'ACTIVE', emoji: '🛡️', createdAt: '2024-09-01' },
+  { id: '4', userId: 'demo', title: 'MacBook Pro', description: 'M4 MacBook for work', targetAmount: 199000, currentAmount: 199000, deadline: '2025-02-28', status: 'COMPLETED', emoji: '💻', createdAt: '2024-08-01' },
+];
+
+export const SAMPLE_INSIGHTS: Insight[] = [
+  { id: '1', userId: 'demo', type: 'WARNING', title: 'Food delivery is your black hole', body: 'You spent ₹7,700 on food delivery this month — that\'s 9% of your income. 20 orders in 31 days means you order food every 1.5 days on average.', month: '2025-03', createdAt: '2025-03-31' },
+  { id: '2', userId: 'demo', type: 'PATTERN', title: 'Weekend splurge pattern detected', body: 'You spend 3.2x more on weekends than weekdays. Saturday and Sunday account for 68% of your entertainment and shopping expenses.', month: '2025-03', createdAt: '2025-03-31' },
+  { id: '3', userId: 'demo', type: 'ACHIEVEMENT', title: 'Investing consistently 🎉', body: 'You\'ve maintained your ₹8,000/month SIP for 6 consecutive months. At this rate, you\'ll have ₹6.2L in 5 years with 12% CAGR.', month: '2025-03', createdAt: '2025-03-31' },
+  { id: '4', userId: 'demo', type: 'SUGGESTION', title: 'Subscription audit needed', body: 'You\'re paying for Netflix, Spotify, Amazon Prime, and 2 other subscriptions (₹3,200/month). Consider if you\'re using all of them.', month: '2025-03', createdAt: '2025-03-31' },
+];
+
+export const SAMPLE_DASHBOARD: DashboardData = {
+  totalIncome: 85000,
+  totalExpenses: 73145,
+  netSavings: 11855,
+  savingsRate: 14,
+  topCategories: [
+    { category: 'RENT', amount: 18000, percentage: 24.6, count: 1, trend: 'STABLE' },
+    { category: 'SHOPPING', amount: 20799, percentage: 28.4, count: 8, trend: 'UP' },
+    { category: 'FOOD', amount: 7700, percentage: 10.5, count: 20, trend: 'UP' },
+    { category: 'INVESTMENT', amount: 8000, percentage: 10.9, count: 2, trend: 'STABLE' },
+    { category: 'ENTERTAINMENT', amount: 6800, percentage: 9.3, count: 4, trend: 'UP' },
+    { category: 'TRANSPORT', amount: 2800, percentage: 3.8, count: 12, trend: 'DOWN' },
+  ],
+  recentTransactions: SAMPLE_TRANSACTIONS.slice(0, 8),
+  insights: SAMPLE_INSIGHTS,
+  weeklyTrend: [
+    { day: 'Mon', amount: 1200 },
+    { day: 'Tue', amount: 800 },
+    { day: 'Wed', amount: 2400 },
+    { day: 'Thu', amount: 600 },
+    { day: 'Fri', amount: 3200 },
+    { day: 'Sat', amount: 8900 },
+    { day: 'Sun', amount: 6200 },
+  ],
+};
+
+export const SAMPLE_MONEY_STORY = [
+  {
+    id: '1',
+    type: 'INTRO' as const,
+    title: 'Your March Story',
+    body: 'This month you earned ₹85,000 and spent ₹73,145. Let\'s unpack what really happened to your money.',
+    stat: '₹85K',
+    statLabel: 'earned this month',
+    emoji: '👋',
+    gradient: 'from-violet-600 via-purple-600 to-indigo-700',
+  },
+  {
+    id: '2',
+    type: 'SPENDING' as const,
+    title: 'Shopping took the biggest bite',
+    body: 'You spent ₹20,799 on shopping — 28% of your total expenses. The Nike sneakers alone were ₹12,999.',
+    stat: '28%',
+    statLabel: 'of expenses = shopping',
+    emoji: '🛍️',
+    gradient: 'from-pink-600 via-rose-600 to-red-700',
+  },
+  {
+    id: '3',
+    type: 'WARNING' as const,
+    title: 'You ordered food 20 times',
+    body: 'That\'s once every 1.5 days. Swiggy + Zomato cost you ₹7,700 this month. Cooking just 5 more meals would save ₹1,500.',
+    stat: '20x',
+    statLabel: 'food delivery orders',
+    emoji: '🍜',
+    gradient: 'from-orange-600 via-amber-600 to-yellow-600',
+  },
+  {
+    id: '4',
+    type: 'PATTERN' as const,
+    title: 'Weekends are your weakness',
+    body: 'Saturday–Sunday spending was 3.2x your weekday average. Entertainment alone hit ₹6,800 — mostly on two weekends.',
+    stat: '3.2x',
+    statLabel: 'weekend vs weekday spend',
+    emoji: '🎭',
+    gradient: 'from-purple-700 via-violet-600 to-purple-900',
+  },
+  {
+    id: '5',
+    type: 'WIN' as const,
+    title: 'You\'re an investing machine 💪',
+    body: '6 months straight of ₹8,000 SIP. That discipline will compound to ₹6.2L in 5 years. This is wealth building in action.',
+    stat: '6 months',
+    statLabel: 'consistent investing streak',
+    emoji: '📈',
+    gradient: 'from-emerald-600 via-teal-600 to-cyan-700',
+  },
+  {
+    id: '6',
+    type: 'ADVICE' as const,
+    title: 'One change, big impact',
+    body: 'If you cut food delivery by 50% and skip one impulsive shopping trip, you\'d save an extra ₹7,300/month — that\'s ₹87,600/year.',
+    stat: '+₹7.3K',
+    statLabel: 'potential monthly savings',
+    emoji: '💡',
+    gradient: 'from-blue-600 via-indigo-600 to-violet-700',
+  },
+  {
+    id: '7',
+    type: 'OUTRO' as const,
+    title: 'You\'re 14% there',
+    body: 'Your savings rate is 14%. The ideal is 20–30%. You\'re not far off — a few intentional choices can get you there.',
+    stat: '14%',
+    statLabel: 'current savings rate',
+    emoji: '🎯',
+    gradient: 'from-teal-600 via-cyan-600 to-sky-700',
+  },
+];
