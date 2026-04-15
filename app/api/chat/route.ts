@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
     // Non-streaming
     const { generateAIResponse } = await import('@/lib/ai/client');
-    const response = await generateAIResponse(prompt, 800);
+    const response = await generateAIResponse(prompt, 1024);
 
     return NextResponse.json({
       id: `msg_${Date.now()}`,

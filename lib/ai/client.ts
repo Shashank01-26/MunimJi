@@ -1,35 +1,34 @@
-import Anthropic from '@anthropic-ai/sdk';
+import Groq from 'groq-sdk';
 
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.warn('⚠️  ANTHROPIC_API_KEY is not set. AI features will use mock responses.');
+if (!process.env.GROQ_API_KEY) {
+  console.warn('⚠️  GROQ_API_KEY is not set. AI features will use mock responses.');
 }
 
-export const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder',
+export const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY || 'placeholder',
 });
 
-export const AI_MODEL = 'claude-sonnet-4-5';
+// Groq's fastest model — sub-second responses
+export const AI_MODEL = 'llama-3.3-70b-versatile';
 
 export async function generateAIResponse(
   prompt: string,
   maxTokens = 1024
 ): Promise<string> {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     return getMockResponse(prompt);
   }
 
   try {
-    const message = await anthropic.messages.create({
+    const completion = await groq.chat.completions.create({
       model: AI_MODEL,
       max_tokens: maxTokens,
       messages: [{ role: 'user', content: prompt }],
     });
 
-    const content = message.content[0];
-    if (content.type === 'text') return content.text;
-    throw new Error('Unexpected response type');
+    return completion.choices[0]?.message?.content || '';
   } catch (error) {
-    console.error('AI generation error:', error);
+    console.error('Groq generation error:', error);
     throw error;
   }
 }
@@ -39,7 +38,7 @@ export async function streamAIResponse(
   onChunk: (text: string) => void,
   maxTokens = 1024
 ): Promise<string> {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.GROQ_API_KEY) {
     const mock = getMockResponse(prompt);
     // Simulate streaming
     for (const char of mock) {
@@ -49,20 +48,18 @@ export async function streamAIResponse(
     return mock;
   }
 
-  const stream = anthropic.messages.stream({
+  const stream = await groq.chat.completions.create({
     model: AI_MODEL,
     max_tokens: maxTokens,
+    stream: true,
     messages: [{ role: 'user', content: prompt }],
   });
 
   let fullText = '';
 
   for await (const chunk of stream) {
-    if (
-      chunk.type === 'content_block_delta' &&
-      chunk.delta.type === 'text_delta'
-    ) {
-      const text = chunk.delta.text;
+    const text = chunk.choices[0]?.delta?.content || '';
+    if (text) {
       fullText += text;
       onChunk(text);
     }
